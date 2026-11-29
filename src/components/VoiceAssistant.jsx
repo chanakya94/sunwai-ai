@@ -260,7 +260,7 @@ export default function VoiceAssistant({
     }
 
     if (intent.type === 'STATUS_CHECK') {
-      const target = activeTicket || tickets;
+      const target = activeTicket || (tickets && tickets.length > 0 ? tickets[0] : null);;
       if (!target) {
         setStatusType('idle');
         speakBack('You have not filed any civic complaints yet. Tap the microphone to report one.');
