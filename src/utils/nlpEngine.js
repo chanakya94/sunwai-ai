@@ -1,4 +1,4 @@
-    const CATEGORY_RULES = [
+const CATEGORY_RULES = [
   {
     category: 'Water Supply',
     department: 'Hyderabad Metropolitan Water Supply & Sewerage Board (HMWSSB)',
@@ -69,7 +69,9 @@ export function detectIntent(transcript) {
     clean.includes('em ayindi') ||
     clean.includes('kya hua') ||
     clean.includes('progress') ||
-    clean.includes('check my')
+    clean.includes('check my') ||
+    clean.includes('my complaint') ||
+    clean.includes('ticket')
   ) {
     return { type: 'STATUS_CHECK', query: clean };
   }
@@ -162,8 +164,8 @@ function extractLandmarkPhrase(text) {
 
   for (const regex of patterns) {
     const match = text.match(regex);
-    if (match && match && match.trim().length >= 3) {
-      return capitalizeWords(match.trim());
+    if (match && match[1] && match[1].trim().length >= 3) {
+      return capitalizeWords(match[1].trim());
     }
   }
   return capitalizeWords(text.slice(0, 45).trim());
@@ -193,6 +195,6 @@ function normalizeVernacularToEnglish(rawText, category, landmark) {
 function capitalizeWords(str) {
   return str
     .split(' ')
-    .map((w) => (w ? w.toUpperCase() + w.slice(1) : ''))
+    .map((w) => (w ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : ''))
     .join(' ');
 }
